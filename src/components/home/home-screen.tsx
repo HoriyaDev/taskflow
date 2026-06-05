@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BottomNav } from '@/components/home/bottom-nav';
+import { BottomNav, useFabBottomOffset } from '@/components/home/bottom-nav';
 import { HomeHeader } from '@/components/home/home-header';
 import { CategoryChip } from '@/components/task/category-chip';
 import { ProgressCard } from '@/components/home/progress-card';
@@ -33,6 +33,7 @@ function getFirstName(fullName: string) {
 }
 
 export function HomeScreen({ userName }: HomeScreenProps) {
+  const fabBottomOffset = useFabBottomOffset();
   const [activeCategory, setActiveCategory] = useState<TaskFormCategory>('Work');
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
@@ -159,7 +160,8 @@ export function HomeScreen({ userName }: HomeScreenProps) {
 
         <Pressable
           onPress={() => router.push({ pathname: '/create-task' })}
-          className="absolute bottom-24 right-6 h-14 w-14 items-center justify-center rounded-full bg-taskflow-navy shadow-lg active:opacity-90">
+          style={{ bottom: fabBottomOffset, zIndex: 10 }}
+          className="absolute right-6 h-14 w-14 items-center justify-center rounded-full bg-taskflow-navy shadow-lg active:opacity-90">
           <Feather name="plus" size={28} color="#FFFFFF" />
         </Pressable>
 

@@ -31,14 +31,15 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           contentContainerClassName="grow px-6 pb-10"
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
-          <Pressable
-            onPress={() => router.back()}
-            className="mt-2 h-10 w-10 items-center justify-center rounded-full bg-white active:opacity-80"
-            accessibilityLabel="Go back">
-            <Feather name="arrow-left" size={22} color="#1E1B4B" />
-          </Pressable>
-
-          <BrandHeader />
+          <View className="mt-2 flex-row items-center gap-3">
+            <Pressable
+              onPress={() => router.push('/')}
+              className="h-10 w-10 items-center justify-center rounded-full bg-white active:opacity-80"
+              accessibilityLabel="Go back">
+              <Feather name="arrow-left" size={22} color="#1E1B4B" />
+            </Pressable>
+            <BrandHeader />
+          </View>
 
           <Text className="mt-8 text-3xl font-bold text-taskflow-navy">{title}</Text>
           <Text className="mt-2 text-base leading-6 text-taskflow-muted">{subtitle}</Text>
@@ -54,7 +55,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
 
 export function BrandHeader() {
   return (
-    <View className="mt-6 flex-row items-center gap-2">
+    <View className="flex-row items-center gap-2">
       <View className="h-9 w-9 items-center justify-center rounded-xl bg-indigo-100">
         <Feather name="check-square" size={20} color="#4338CA" />
       </View>

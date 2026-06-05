@@ -1,6 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -9,6 +9,7 @@ import {
   ScrollView,
   Text,
   TextInput,
+  findNodeHandle,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -39,6 +40,17 @@ export function CreateTaskScreen({ userInitial }: CreateTaskScreenProps) {
   const isEditing = Boolean(taskId);
 
   const { session } = useAuth();
+
+  const scrollViewRef = useRef<ScrollView>(null);
+  const titleInputRef = useRef<TextInput>(null);
+  const descriptionInputRef = useRef<TextInput>(null);
+
+  const scrollToInput = useCallback((ref: RefObject<TextInput | null>) => {
+    const node = findNodeHandle(ref.current);
+    if (!node) return;
+    scrollViewRef.current?.scrollResponderScrollNativeHandleToKeyboard(node);
+  }, []);
+
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<TaskFormCategory>('Work');
   const [description, setDescription] = useState('');
@@ -167,9 +179,11 @@ export function CreateTaskScreen({ userInitial }: CreateTaskScreenProps) {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1">
         <ScrollView
+          ref={scrollViewRef}
           className="flex-1 px-6"
-          contentContainerClassName="pb-8 pt-2"
+          contentContainerClassName="pb-24 pt-2"
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
           showsVerticalScrollIndicator={false}>
           <ScreenTopBar userInitial={userInitial} onBack={handleBack} />
 
@@ -192,6 +206,8 @@ export function CreateTaskScreen({ userInitial }: CreateTaskScreenProps) {
               placeholder="What needs to be done?"
               placeholderTextColor="#94A3B8"
               className={formInputClass}
+              ref={titleInputRef}
+              onFocus={() => scrollToInput(titleInputRef)}
             />
           </View>
 
@@ -220,6 +236,8 @@ export function CreateTaskScreen({ userInitial }: CreateTaskScreenProps) {
               multiline
               textAlignVertical="top"
               className={`${formInputClass} min-h-[120px]`}
+              ref={descriptionInputRef}
+              onFocus={() => scrollToInput(descriptionInputRef)}
             />
           </View>
 

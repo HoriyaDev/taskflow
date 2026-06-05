@@ -20,6 +20,19 @@ const TABS: Tab[] = [
   { id: 'profile', label: 'Profile', icon: 'user', path: '/profile' },
 ];
 
+/** Matches BottomNav padding + tab row height (icon, label, gaps). */
+const BOTTOM_NAV_CONTENT_HEIGHT = 70;
+const FAB_GAP_ABOVE_NAV = 16;
+
+export function useBottomNavHeight() {
+  const insets = useSafeAreaInsets();
+  return BOTTOM_NAV_CONTENT_HEIGHT + Math.max(insets.bottom, 12);
+}
+
+export function useFabBottomOffset() {
+  return useBottomNavHeight() + FAB_GAP_ABOVE_NAV;
+}
+
 function getActiveTab(segment: string | undefined): TabId {
   if (segment === 'profile') return 'profile';
   if (segment === 'calendar') return 'calendar';

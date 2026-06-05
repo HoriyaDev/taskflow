@@ -1,8 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+const onboardingHero = require('../../../assets/images/onboarding-hero.png');
 
 /**
  * TaskFlow landing / onboarding screen.
@@ -38,15 +40,20 @@ function Header() {
   );
 }
 
-/** Main illustration — file: assets/images/onboarding-hero.png */
+/** Main illustration — assets/images/onboarding-hero.png */
 function HeroImage() {
+  const { width } = useWindowDimensions();
+  const size = width - 48; // matches ScrollView px-6 padding
+
   return (
-    <Image
-      source={require('@/assets/images/onboarding-hero.png')}
-      className="mt-6 w-full aspect-square rounded-3xl"
-      contentFit="cover"
-      accessibilityLabel="Person meditating in a calm workspace"
-    />
+    <View className="mt-6 items-center">
+      <Image
+        source={onboardingHero}
+        style={{ width: size, height: size, borderRadius: 24 }}
+        contentFit="cover"
+        accessibilityLabel="Person meditating in a calm workspace"
+      />
+    </View>
   );
 }
 
